@@ -14,7 +14,15 @@ FrozenGo的接口分为：
 1. 发送-响应 <br />
 短接口都是在发送请求后响应，而且只进行一次处理，在请求发送以后服务器主动关闭连接
 2. 通讯过程 <br />
-如果您希望和Daemon进行通讯，请尊崇如下模式：
+如果您希望和Daemon进行通讯，请尊从如下模式：
+-----------
 * 与Daemon建立连接。
 * 写入json格式的接口请求体(InterfaceRequest)，接口请求体是一个对象，包含了Auth字段和Req(请求主体）
-什么是InterfaceRequest?,它的结构如下：
+什么是InterfaceRequest?,它的结构如下：<br />
+![InterfaceRequest](https://github.com/Rubiginosu/frozen-go/raw/master/images/Golang_InterfaceRequest.png) <br />
+它就好像是一个对象一样。Auth是String类型的验证Code，Req包含请求主体
+Request的结构如下所示 <br />
+![Request](https://github.com/Rubiginosu/frozen-go/raw/master/images/Golang_Request.png)<br />
+Method 将被用于判定操作 <br />
+OperateID 是要操作的服务器ID （需要时） <br />
+Message 是一些其他信息 <br />
